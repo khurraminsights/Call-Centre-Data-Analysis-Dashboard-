@@ -1,9 +1,15 @@
-#  Excel Project: Call Center Data Analysis Dashboard - Portfolio Project
+# Call centre · Service quality and collections
+
+The Excel workbook compares call volume, customer ratings and collections. Review the number of calls per representative before comparing totals or drawing conclusions about individual performance.
+
+[Portfolio](https://khurraminsights.github.io/Portfolio-/) · [Project index](https://github.com/khurraminsights/Portfolio-)
+
+## Project files
+
+- [Call centre Project.xlsx](./Call%20centre%20Project.xlsx)
 
 ![call centre data analysis excel project](https://github.com/user-attachments/assets/f642e03e-1ceb-4ebd-bd9c-0f183eaf7cb4)
 
-
-#  Call Centre Data Analysis Dashboard
 
 > **Role:** Data Analyst | **Tools:** Excel · SQL · Power BI | **Domain:** Telecom · Call Centre Analytics · Revenue Optimization
 
@@ -195,27 +201,13 @@ GROUP BY
 
 ---
 
-## Repository Structure
-```
-📂 Call-Centre-Data-Analysis-Dashboard
-├── 📊 CallCentre_Dashboard.xlsx        — Interactive Excel dashboard
-├── 📄 CallCentre_Analysis.sql          — SQL query scripts
-├── 🖼️  Call Centre Data Analysis Excel Project.jpg — Dashboard preview
-└── 📄 README.md                        — Project documentation
-```
-
----
-
-
----
-
 ##  About
 
 **Khurram Naveed** — Data Analyst specializing in SQL, Power BI, Excel, and business intelligence.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://www.linkedin.com/in/khurramnaveed3233)
-[![GitHub](https://img.shields.io/badge/GitHub-Portfolio-black?logo=github)](https://github.com/Khurramnaveed3233)
-[![Email](https://img.shields.io/badge/Email-Contact-red?logo=gmail)](mailto:khurramnaveed4545@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://www.linkedin.com/in/khurram-naveed-0083851aa)
+[![GitHub](https://img.shields.io/badge/GitHub-Portfolio-black?logo=github)](https://github.com/khurraminsights)
+[![Email](https://img.shields.io/badge/Email-Contact-red?logo=gmail)](mailto:khurramnaveeddddd@gmail.com)
 
 ---
 
