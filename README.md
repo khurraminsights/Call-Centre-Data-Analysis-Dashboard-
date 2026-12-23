@@ -1,214 +1,65 @@
-# Call centre · Service quality and collections
+# Call Centre | Excel Service Performance Dashboard
 
-The Excel workbook compares call volume, customer ratings and collections. Review the number of calls per representative before comparing totals or drawing conclusions about individual performance.
+**Microsoft Excel · PivotTables · Interactive charts · Source-data reconciliation**
 
-[Portfolio](https://khurraminsights.github.io/Portfolio-/) · [Project index](https://github.com/khurraminsights/Portfolio-)
+An independent practice case study of 1,000 call records. I built a dashboard to review call volume, customer ratings and recorded purchase amounts, then checked that the reporting metrics reconcile to the workbook's source tables.
 
-## Project files
+[Download the Excel workbook](./Call%20centre%20Project.xlsx) · [Dashboard preview](https://github.com/user-attachments/assets/f642e03e-1ceb-4ebd-bd9c-0f183eaf7cb4) · [Portfolio](https://khurraminsights.github.io/Portfolio-/)
 
-- [Call centre Project.xlsx](./Call%20centre%20Project.xlsx)
+## Business questions
 
-![call centre data analysis excel project](https://github.com/user-attachments/assets/f642e03e-1ceb-4ebd-bd9c-0f183eaf7cb4)
+- How does call volume vary by month, city, customer group and representative?
+- How do total purchase amounts and average amount per call differ across groups?
+- How should satisfaction ratings be counted consistently?
 
+## Data and analytical approach
 
-> **Role:** Data Analyst | **Tools:** Excel · SQL · Power BI | **Domain:** Telecom · Call Centre Analytics · Revenue Optimization
+- **Period:** 1 January – 31 December 2023.
+- **Scope:** 1,000 unique calls, 15 distinct customer IDs and five representatives (R01–R05).
+- Checked the call-level table for unique call IDs and matched customer attributes by Customer ID.
+- Used Excel PivotTables, charts and interactive filters to compare call volume, purchase amounts and ratings.
+- Reconciled the underlying totals and examined how rating rounding changes the reported KPI.
 
----
-
-##  Project Overview
-
-Analyzed **532 call centre interactions** generating **₹96,623 in daily revenue** to uncover gender-based ticket size gaps, agent performance differences, and time-of-day revenue patterns. The analysis identifies a **₹18K daily revenue opportunity** through targeted upsell flow redesign — without a single extra rupee in ad spend.
-
-> *"Every call is a revenue moment. By closing the female-caller value gap and scaling F05's script, we turn 532 daily calls into ₹110K revenue — without hitting the ad budget."*
-
----
-
-##  Business Problem
-
-The call centre had no structured analytics to answer:
-
-- Why do **male callers generate 3× higher ticket size** than female callers?
-- Which **agents are consistently outperforming** and what can be replicated?
-- Which **time slots generate peak revenue** and where should upsell effort be concentrated?
-- How can **female caller conversion** be improved without increasing call volume?
-- What is the **CSAT gap vs target** and how does it correlate with revenue per call?
-
----
-
-## 📊 Data Foundation
+## Reconciled results
 
 | Metric | Value |
-|---|---|
-| Total Calls Analyzed | 532 |
-| Male Callers | 326 (61%) |
-| Female Callers | 206 (39%) |
-| Unique Agents | 5 (F01–F05) |
-| Unique CSRs | 3 (C001–C003) |
-| Total Revenue | ₹96,623 |
-| Avg Call Ticket | ₹181.6 |
-| Current CSAT | 4.0 / 5.0 |
+| --- | ---: |
+| Unique calls | 1,000 |
+| Distinct customers | 15 |
+| Total recorded Purchase Amount | 96,623 |
+| Average Purchase Amount per call | 96.62 |
+| Mean recorded satisfaction (including one zero) | 3.89 / 5 |
 
----
+The workbook labels the monetary field **Purchase Amount**; it does not establish a currency denomination or that this field represents recognized revenue.
 
-##  North-Star Targets
+| Customer gender recorded | Calls | Purchase Amount | Average amount per call |
+| --- | ---: | ---: | ---: |
+| Male | 401 | 38,835 | 96.85 |
+| Female | 599 | 57,788 | 96.47 |
+| Total | 1,000 | 96,623 | 96.62 |
 
-| Metric | Current | 30-Day Target |
-|---|---|---|
-| Total Revenue | ₹96,623 | ₹110,000 |
-| Avg Call Ticket | ₹181.6 | ₹200 |
-| Female Caller Share | 38% | ≥ 45% |
-| CSAT Score | 4.0 / 5.0 | 4.3 / 5.0 |
+Both group counts and purchase amounts reconcile to the overall totals. The averages are similar; the higher female-group total reflects its larger call count. These are descriptive results from the sample, not evidence of a causal demographic effect.
 
----
+## KPI definition and quality check
 
-## 🔍 Key Findings
+The workbook displays a **5-star calls** KPI. The definition matters:
 
-### ACT 1 — Caller Demographics
+- **307** calls have a recorded rating that rounds to five.
+- **29** calls have an original rating exactly equal to 5.0.
+- One call has a recorded rating of zero. The saved ratings pivot covers the remaining 999 calls; the reported mean above includes the zero. Verify whether zero is a valid score or a missing-response code before redefining the denominator.
 
-| Gender | Calls | Avg Ticket (₹) | CSAT | Revenue |
-|---|---|---|---|---|
-| Male | 326 | ₹297 | 4.1 | ₹96,623 |
-| Female | 206 | ₹89 | 3.8 | ₹18,334 |
+This distinction demonstrates why I check source values and calculation definitions before interpreting dashboard cards. A clearer KPI label would be *Ratings rounded to 5*; an exact-five KPI should count raw scores equal to 5.0 instead.
 
-- **Female callers are volume-heavy but value-light** — avg ticket is 3.3× lower than male callers
-- Female CSAT is also 0.3 points lower — dissatisfaction and low conversion are linked
-- **Root cause:** Female callers skew toward OTT and Mobile Recharge — lower-value categories with no bundle upsell currently offered
+## Review and reproduce
 
-### ACT 2 — Agent Performance
+1. Open the [original Excel workbook](./Call%20centre%20Project.xlsx) in Microsoft Excel.
+2. Inspect the calls table at `Data!B3:L1003` and the customer table at `Data!Q3:T18`.
+3. Count distinct call IDs, aggregate the Purchase Amount field and divide by the call count. Reconcile the amount with `Pivot!B4`.
+4. Join customer attributes by customer ID and check that grouped calls and amounts sum to the overall control totals.
+5. Compare the original satisfaction scores to the rounded representation in `Pivot!A94:B100`. Keep the denominator explicit.
 
-| Agent | Calls | Revenue | Avg Ticket (₹) | CSAT |
-|---|---|---|---|---|
-| F01 | 130 | ₹8,985 | ₹69 | 3.9 |
-| F02 | 120 | ₹6,890 | ₹57 | 4.0 |
-| F03 | 110 | ₹7,490 | ₹68 | 4.2 |
-| F04 | 100 | ₹5,242 | ₹52 | 3.8 |
-| **F05** | **72** | **₹7,747** | **₹108** | **4.1** |
+## Scope and limitations
 
-- **F05 converts 2× higher ticket with fewer calls** — their script and approach must be replicated
-- F04 has the lowest ticket AND CSAT — highest priority for coaching intervention
-- F03 has the best CSAT (4.2) but moderate ticket — opportunity to combine F03 satisfaction approach with F05 upsell technique
+This is a portfolio practice workbook, not a verified operational engagement or evidence of paid contact-centre work. Call dates have day-level precision only; time-of-day performance, staffing requirements and service-level outcomes cannot be evaluated from this file. No intervention, revenue uplift or forecast is claimed. The original workbook is preserved; this documentation clarifies the reproducible metrics and KPI definitions rather than altering saved visuals.
 
-### ACT 3 — CSR vs Revenue Correlation
-
-| CSR | Calls | Revenue | CSAT | Revenue/Call |
-|---|---|---|---|---|
-| C001 | 180 | ₹23,007 | 4.2 | ₹128 |
-| C002 | 200 | ₹26,623 | 4.0 | ₹133 |
-| C003 | 152 | ₹21,327 | 3.9 | ₹140 |
-
-- **C003 generates the highest revenue per call (₹140)** despite lowest call volume
-- Revenue per call is a better performance metric than total calls handled
-
-### Time-of-Day Revenue Heat Map
-
-| Time Slot | Calls | Revenue | Avg Ticket |
-|---|---|---|---|
-| 09:00–12:00 | 150 | ₹28,000 | ₹187 |
-| **12:00–16:00** | **180** | **₹35,000** | **₹194** |
-| 16:00–20:00 | 202 | ₹33,000 | ₹163 |
-
-- **12:00–16:00 is the peak revenue window** — highest avg ticket AND highest volume
-- Upsell scripts should be at maximum strength during this slot
-- Evening slot (16–20) has most calls but lowest avg ticket — conversion efficiency drops
-
-### Product Category Split
-
-| Category | Revenue Share | Female % |
-|---|---|---|
-| Broadband | 45% | 28% |
-| OTT Bundle | 30% | 52% |
-| Mobile Recharge | 15% | 60% |
-
-- **Female callers dominate OTT and Mobile Recharge** — bundle upsell opportunity is clear
-- Broadband (highest revenue share) has only 28% female callers — significant conversion gap
-
----
-
-##  Recommendations — 30-Day OKRs
-
-| # | Action | Owner | Metric | Target |
-|---|---|---|---|---|
-| 1 | Female caller upsell flow — OTT + Broadband bundle | Sales Trainer | Female Avg Ticket | ₹89 → ₹140 |
-| 2 | Shadow F05 script across F01–F04 | QA Lead | Team Avg Ticket | ₹181 → ₹200 |
-| 3 | Live CSAT pop-up post-call | Tech Team | CSAT Score | 4.0 → 4.3 |
-| 4 | Incentive tweak: +₹20 per ₹200+ ticket | HR | Revenue per Agent | +12% |
-| 5 | A/B test callback for dropped female calls | Ops | Conversion Rate | +5 pp |
-
-**Projected 30-day revenue impact: ₹96,623 → ₹110,000 per day**
-
----
-
-##  SQL Cheat-Sheet
-
-### 1. Gender-Wise Revenue Analysis
-```sql
-SELECT
-    Gender,
-    COUNT(*)              AS Total_Calls,
-    SUM(Revenue)          AS Total_Revenue,
-    ROUND(AVG(Revenue),0) AS Avg_Ticket
-FROM CallCentre
-GROUP BY Gender;
-```
-
-### 2. Agent Performance Ranking
-```sql
-SELECT
-    AgentID,
-    COUNT(*)              AS Calls_Handled,
-    SUM(Revenue)          AS Total_Revenue,
-    ROUND(AVG(Revenue),0) AS Avg_Ticket,
-    ROUND(AVG(CSAT),2)    AS Avg_CSAT
-FROM CallCentre
-GROUP BY AgentID
-ORDER BY Avg_Ticket DESC;
-```
-
-### 3. Time-of-Day Revenue Breakdown
-```sql
-SELECT
-    CASE
-        WHEN DATEPART(HOUR, CallTime) BETWEEN 9  AND 11 THEN '09-12'
-        WHEN DATEPART(HOUR, CallTime) BETWEEN 12 AND 15 THEN '12-16'
-        WHEN DATEPART(HOUR, CallTime) BETWEEN 16 AND 19 THEN '16-20'
-    END AS Time_Slot,
-    COUNT(*)              AS Total_Calls,
-    SUM(Revenue)          AS Total_Revenue,
-    ROUND(AVG(Revenue),0) AS Avg_Ticket
-FROM CallCentre
-GROUP BY
-    CASE
-        WHEN DATEPART(HOUR, CallTime) BETWEEN 9  AND 11 THEN '09-12'
-        WHEN DATEPART(HOUR, CallTime) BETWEEN 12 AND 15 THEN '12-16'
-        WHEN DATEPART(HOUR, CallTime) BETWEEN 16 AND 19 THEN '16-20'
-    END;
-```
-
----
-
-##  Technical Approach
-
-### Excel
-- **Pivot Tables** for gender, agent, and time-slot aggregation
-- **Dynamic charts** for revenue distribution and CSAT comparison
-- **Conditional formatting** for quick agent performance flagging
-- **Slicers** for interactive filtering by gender, agent, and time slot
-
-### SQL
-- **Aggregations** — SUM, AVG, COUNT for revenue, ticket, and CSAT by segment
-- **GROUP BY** — multi-dimensional analysis across gender, agent, CSR, and time
-- **CASE WHEN** — time slot bucketing and category classification
-
----
-
-##  About
-
-**Khurram Naveed** — Data Analyst specializing in SQL, Power BI, Excel, and business intelligence.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://www.linkedin.com/in/khurram-naveed-0083851aa)
-[![GitHub](https://img.shields.io/badge/GitHub-Portfolio-black?logo=github)](https://github.com/khurraminsights)
-[![Email](https://img.shields.io/badge/Email-Contact-red?logo=gmail)](mailto:khurramnaveeddddd@gmail.com)
-
----
-
->  *This project proves that revenue growth doesn't always require more budget — sometimes it just requires better data. By analyzing 532 calls and identifying a script replication opportunity, this analysis unlocks ₹18K in daily incremental revenue without a single extra marketing rupee.*
+**Khurram Naveed** · [LinkedIn](https://www.linkedin.com/in/khurram-naveed-0083851aa/) · [GitHub](https://github.com/khurraminsights)
